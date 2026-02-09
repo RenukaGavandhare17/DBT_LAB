@@ -1,0 +1,29 @@
+name: dbtlearn
+version: '1.0.0'
+
+profile: dbtlearn
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+on-run-start:
+  - "create table if not exists {{ target.schema }}.audit_log ( model_name STRING, run_ts TIMESTAMP )"
+
+models:
+  dbtlearn:
+    +post-hook:
+      - "INSERT INTO {{ target.schema }}.audit_log (model_name, run_ts) VALUES ('{{ this }}', CURRENT_TIMESTAMP)"
+    example:
+      +materialized: view
+    src:
+      +materialized: table
+    dim:
+      +materialized: table

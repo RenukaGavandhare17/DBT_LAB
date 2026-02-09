@@ -1,0 +1,13 @@
+banking_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "IUGBURM-GY47063"
+      user: "RENUKAGAVANDHARE001"
+      password: Renuka@1234567
+      role: ACCOUNTADMIN
+      warehouse: AIRBNB
+      database: BANKING_DB
+      schema: RAW
+      threads: 1
